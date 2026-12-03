@@ -417,7 +417,7 @@
 
       storage:
         blobStoreName: default
-        strictContentTypeValidation: true
+        strictContentTypeValidation: "{{ item.item.strict_content_type_validation | default(true) }}"
 
       proxy:
         remoteUrl: "{{ item.item.url }}"

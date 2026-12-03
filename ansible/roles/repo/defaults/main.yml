@@ -119,14 +119,17 @@ repo_nexus_raw_proxies:
   - name: "github"
     url: "https://github.com"
     format: "raw"
+    strict_content_type_validation: true
 
   - name: "docker-gpg-key"
     url: "https://download.docker.com/linux/centos"
     format: "raw"
+    strict_content_type_validation: true
 
   - name: "gitlab-gpg-key"
     url: "https://packages.gitlab.com/gpgkey"
     format: "raw"
+    strict_content_type_validation: false
 
 repo_nexus_gitlab_runner_enabled: true
 
