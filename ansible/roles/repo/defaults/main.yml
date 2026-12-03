@@ -125,7 +125,7 @@ repo_nexus_raw_proxies:
     format: "raw"
 
   - name: "gitlab-gpg-key"
-    url: "https://packages.gitlab.com/gpgkey/"
+    url: "https://packages.gitlab.com/gpgkey"
     format: "raw"
 
 repo_nexus_gitlab_runner_enabled: true
