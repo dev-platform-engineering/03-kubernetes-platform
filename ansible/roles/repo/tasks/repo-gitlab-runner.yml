@@ -34,7 +34,7 @@
 
       storage:
         blobStoreName: default
-        strictContentTypeValidation: true
+        strictContentTypeValidation: false
 
       proxy:
         remoteUrl: "{{ repo_nexus_gitlab_runner.url }}"
