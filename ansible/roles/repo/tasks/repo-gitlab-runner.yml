@@ -1,0 +1,60 @@
+# -----------------------------------------------------------------------------
+# GitLab Runner - Rocky Linux 9
+# -----------------------------------------------------------------------------
+
+- name: Check GitLab Runner repository
+  ansible.builtin.uri:
+    url: >-
+      {{ repo_nexus_api_url }}/service/rest/v1/repositories/yum/proxy/{{ repo_nexus_gitlab_runner.name }}
+    method: GET
+    user: "{{ repo_nexus_admin_user }}"
+    password: "{{ repo_nexus_admin_password }}"
+    force_basic_auth: true
+    status_code:
+      - 200
+      - 404
+    validate_certs: false
+  register: repo_nexus_gitlab_runner_check
+  when: repo_nexus_gitlab_runner_enabled | bool
+  no_log: true
+
+- name: Create GitLab Runner repository
+  ansible.builtin.uri:
+    url: "{{ repo_nexus_api_url }}/service/rest/v1/repositories/yum/proxy"
+    method: POST
+    user: "{{ repo_nexus_admin_user }}"
+    password: "{{ repo_nexus_admin_password }}"
+    force_basic_auth: true
+    headers:
+      Content-Type: application/json
+    body_format: json
+    body:
+      name: "{{ repo_nexus_gitlab_runner.name }}"
+      online: true
+
+      storage:
+        blobStoreName: default
+        strictContentTypeValidation: true
+
+      proxy:
+        remoteUrl: "{{ repo_nexus_gitlab_runner.url }}"
+        contentMaxAge: 1440
+        metadataMaxAge: 60
+
+      negativeCache:
+        enabled: true
+        timeToLive: 1440
+
+      httpClient:
+        blocked: false
+        autoBlock: true
+        connection:
+          retries: 3
+          timeout: 60
+
+    status_code: 201
+    validate_certs: false
+  when:
+    - repo_nexus_gitlab_runner_enabled | bool
+    - repo_nexus_gitlab_runner_check.status == 404
+  no_log: true

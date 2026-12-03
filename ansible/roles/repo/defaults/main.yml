@@ -124,6 +124,12 @@ repo_nexus_raw_proxies:
     url: "https://download.docker.com/linux/centos"
     format: "raw"
 
+repo_nexus_gitlab_runner_enabled: true
+
+repo_nexus_gitlab_runner:
+  name: "gitlab-runner-el9"
+  url: "https://packages.gitlab.com/runner/gitlab-runner/el/9/x86_64/"
+
 repo_nexus_platform_artifacts_enabled: true
 
 repo_nexus_platform_artifacts:
@@ -139,3 +145,4 @@ docker_insecure_registries:
   - "repo-01.infra.platform.internal:8084"
 
 repo_nexus_anonymous_access_enabled: true
+
