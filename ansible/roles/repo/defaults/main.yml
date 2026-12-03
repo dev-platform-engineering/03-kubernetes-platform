@@ -121,7 +121,7 @@ repo_nexus_raw_proxies:
     format: "raw"
 
   - name: "docker-gpg-key"
-    url: "https://download.docker.com/linux/centos/"
+    url: "https://download.docker.com/linux/centos"
     format: "raw"
 
 repo_nexus_platform_artifacts_enabled: true
