@@ -120,8 +120,8 @@ repo_nexus_raw_proxies:
     url: "https://github.com"
     format: "raw"
 
-  - name: docker-gpg-key
-    url: https://download.docker.com/linux/centos/gpg
+  - name: "docker-gpg-key"
+    url: https://download.docker.com/linux/centos/gpg"
     format: "raw"
 
 repo_nexus_platform_artifacts_enabled: true
