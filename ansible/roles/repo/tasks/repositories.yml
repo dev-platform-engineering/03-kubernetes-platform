@@ -628,8 +628,13 @@
     - repo_nexus_platform_artifacts_check.status == 404
 
   no_log: true
+  
+# Docker CE - Rocky Linux 9
+- import_tasks: repo-nexus-docker-ce.yml
 
 - import_tasks: repo-hashicorp.yml
+
+
 
 - name: Configure Nexus anonymous access
   ansible.builtin.uri:
