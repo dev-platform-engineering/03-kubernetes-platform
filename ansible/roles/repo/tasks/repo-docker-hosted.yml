@@ -1,0 +1,50 @@
+# -----------------------------------------------------------------------------
+# YFS Docker Hosted Repository
+# -----------------------------------------------------------------------------
+
+- name: Check YFS Docker hosted repository
+  ansible.builtin.uri:
+    url: >-
+      {{ repo_nexus_api_url }}/service/rest/v1/repositories/docker/hosted/{{ repo_nexus_yfs_docker.name }}
+    method: GET
+    user: "{{ repo_nexus_admin_user }}"
+    password: "{{ repo_nexus_admin_password }}"
+    force_basic_auth: true
+    status_code:
+      - 200
+      - 404
+    validate_certs: false
+  register: repo_nexus_yfs_docker_check
+  when: repo_nexus_yfs_docker_enabled | bool
+  no_log: true
+
+- name: Create YFS Docker hosted repository
+  ansible.builtin.uri:
+    url: "{{ repo_nexus_api_url }}/service/rest/v1/repositories/docker/hosted"
+    method: POST
+    user: "{{ repo_nexus_admin_user }}"
+    password: "{{ repo_nexus_admin_password }}"
+    force_basic_auth: true
+    headers:
+      Content-Type: application/json
+    body_format: json
+    body:
+      name: "{{ repo_nexus_yfs_docker.name }}"
+      online: true
+
+      storage:
+        blobStoreName: "{{ repo_nexus_yfs_docker.blob_store }}"
+        strictContentTypeValidation: true
+        writePolicy: "{{ repo_nexus_yfs_docker.write_policy }}"
+
+      docker:
+        v1Enabled: false
+        forceBasicAuth: true
+        httpPort: "{{ repo_nexus_yfs_docker.http_port }}"
+
+    status_code: 201
+    validate_certs: false
+  when:
+    - repo_nexus_yfs_docker_enabled | bool
+    - repo_nexus_yfs_docker_check.status == 404
+  no_log: true

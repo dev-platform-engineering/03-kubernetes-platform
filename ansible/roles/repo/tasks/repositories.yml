@@ -636,6 +636,8 @@
 
 - import_tasks: repo-gitlab-runner.yml
 
+- import_tasks: repo-docker-hosted.yml
+
 - name: Configure Nexus anonymous access
   ansible.builtin.uri:
     url: "{{ repo_nexus_api_url }}/service/rest/v1/security/anonymous"
