@@ -22,6 +22,7 @@
       - "{{ repo_nexus_bind_address }}:8083:8083" #for k8s
       - "{{ repo_nexus_bind_address }}:8084:8084" #for quay
       - "{{ repo_nexus_bind_address }}:8085:8085" #for docker ghcr
+      - "{{ repo_nexus_bind_address }}:8086:8086" #for docker hosted
 
     volumes:
       - "{{ repo_nexus_data_path }}:/nexus-data"
