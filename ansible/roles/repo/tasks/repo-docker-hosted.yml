@@ -16,7 +16,7 @@
     validate_certs: false
   register: repo_nexus_yfs_docker_check
   when: repo_nexus_yfs_docker_enabled | bool
-  no_log: true
+  no_log: false
 
 - name: Create YFS Docker hosted repository
   ansible.builtin.uri:
@@ -47,4 +47,4 @@
   when:
     - repo_nexus_yfs_docker_enabled | bool
     - repo_nexus_yfs_docker_check.status == 404
-  no_log: true
+  no_log: false
