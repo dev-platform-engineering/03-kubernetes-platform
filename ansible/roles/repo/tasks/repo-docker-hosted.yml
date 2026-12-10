@@ -1,11 +1,12 @@
+
 # -----------------------------------------------------------------------------
-# YFS Docker Hosted Repository
+# Docker Hosted Repositories
 # -----------------------------------------------------------------------------
 
-- name: Check YFS Docker hosted repository
+- name: Check Docker hosted repositories
   ansible.builtin.uri:
     url: >-
-      {{ repo_nexus_api_url }}/service/rest/v1/repositories/docker/hosted/{{ repo_nexus_yfs_docker.name }}
+      {{ repo_nexus_api_url }}/service/rest/v1/repositories/docker/hosted/{{ item.name }}
     method: GET
     user: "{{ repo_nexus_admin_user }}"
     password: "{{ repo_nexus_admin_password }}"
@@ -14,11 +15,14 @@
       - 200
       - 404
     validate_certs: false
-  register: repo_nexus_yfs_docker_check
-  when: repo_nexus_yfs_docker_enabled | bool
-  no_log: false
+  register: repo_nexus_docker_hosted_check
+  loop: "{{ repo_nexus_docker_hosted }}"
+  loop_control:
+    label: "{{ item.name }}"
+  when: repo_nexus_docker_hosted_enabled | bool
+  no_log: true
 
-- name: Create YFS Docker hosted repository
+- name: Create Docker hosted repositories
   ansible.builtin.uri:
     url: "{{ repo_nexus_api_url }}/service/rest/v1/repositories/docker/hosted"
     method: POST
@@ -29,22 +33,25 @@
       Content-Type: application/json
     body_format: json
     body:
-      name: "{{ repo_nexus_yfs_docker.name }}"
+      name: "{{ item.item.name }}"
       online: true
 
       storage:
-        blobStoreName: "{{ repo_nexus_yfs_docker.blob_store }}"
+        blobStoreName: "{{ item.item.blob_store }}"
         strictContentTypeValidation: true
-        writePolicy: "{{ repo_nexus_yfs_docker.write_policy }}"
+        writePolicy: "{{ item.item.write_policy }}"
 
       docker:
         v1Enabled: false
         forceBasicAuth: true
-        httpPort: "{{ repo_nexus_yfs_docker.http_port }}"
+        httpPort: "{{ item.item.http_port }}"
 
     status_code: 201
     validate_certs: false
+  loop: "{{ repo_nexus_docker_hosted_check.results }}"
+  loop_control:
+    label: "{{ item.item.name }}"
   when:
-    - repo_nexus_yfs_docker_enabled | bool
-    - repo_nexus_yfs_docker_check.status == 404
-  no_log: false
+    - repo_nexus_docker_hosted_enabled | bool
+    - item.status == 404
+  no_log: true

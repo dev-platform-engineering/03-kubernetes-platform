@@ -119,7 +119,7 @@ repo_nexus_docker_proxies:
 repo_nexus_docker_hosted_enabled: true
 
 repo_nexus_docker_hosted:
-  - name: yfs-docker-hosted
+  - name: docker-hosted
     blob_store: default
     write_policy: ALLOW_ONCE
     http_port: 8086
