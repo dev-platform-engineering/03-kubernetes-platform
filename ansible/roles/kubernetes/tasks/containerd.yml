@@ -273,6 +273,12 @@
       register: quay_hosts_file
       changed_when: false
 
+    - name: Kubernetes | Check private Nexus registry configuration
+      ansible.builtin.stat:
+        path: /etc/containerd/certs.d/repo-01.infra.platform.internal:8086/hosts.toml
+      register: nexus_hosted_hosts_file
+      changed_when: false
+
     - name: Kubernetes | Validate registry configuration files
       ansible.builtin.assert:
         that:
@@ -284,10 +290,4 @@
         fail_msg: >-
           One or more containerd registry hosts.toml files are missing.
         success_msg: >-
-          Containerd registry mirror configuration files exist.
-
-    - name: Kubernetes | Check private Nexus registry configuration
-      ansible.builtin.stat:
-        path: /etc/containerd/certs.d/repo-01.infra.platform.internal:8086/hosts.toml
-      register: nexus_hosted_hosts_file
-      changed_when: false
+          Containerd registry mirror and private registry configurations exist.
