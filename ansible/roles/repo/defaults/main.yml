@@ -116,6 +116,11 @@ repo_nexus_docker_proxies:
     http_port: 8085
     index_type: REGISTRY
 
+  - name: "docker-mcr"
+    url: "https://mcr.microsoft.com"
+    index_type: "REGISTRY"
+    http_port: 8087
+
 repo_nexus_docker_hosted_enabled: true
 
 repo_nexus_docker_hosted:
@@ -161,6 +166,7 @@ docker_insecure_registries:
   - "repo-01.infra.platform.internal:8084"
   - "repo-01.infra.platform.internal:8085"
   - "repo-01.infra.platform.internal:8086"
+  - "repo-01.infra.platform.internal:8087"
 
 repo_nexus_anonymous_access_enabled: true
 

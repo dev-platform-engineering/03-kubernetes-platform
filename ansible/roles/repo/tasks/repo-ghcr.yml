@@ -1,7 +1,4 @@
-
-# ---------------------------------------------------------------------------
 # GitHub Container Registry (GHCR) Docker proxy repository
-# ---------------------------------------------------------------------------
 
 - name: Check GHCR Docker proxy repository
   ansible.builtin.uri:

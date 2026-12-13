@@ -307,9 +307,7 @@
     - repo_nexus_debian_security_check.status == 404
   no_log: true
 
-#----
 # Docker repo
-#----
 
 - name: Check Docker repositories
   ansible.builtin.uri:
@@ -381,9 +379,7 @@
     - item.status == 404
   no_log: true
 
-# -----------------------------------------------------------------------------
 # RAW proxy repositories
-# -----------------------------------------------------------------------------
 - name: Check RAW proxy repositories
   ansible.builtin.uri:
     url: "{{ repo_nexus_api_url }}/service/rest/v1/repositories/raw/proxy/{{ item.name }}"
