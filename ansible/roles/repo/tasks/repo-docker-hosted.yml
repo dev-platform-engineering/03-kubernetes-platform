@@ -41,7 +41,7 @@
 
       docker:
         v1Enabled: false
-        forceBasicAuth: true
+        forceBasicAuth: false
         httpPort: "{{ item.item.http_port }}"
 
     status_code: 201
