@@ -126,7 +126,7 @@ repo_nexus_docker_hosted_enabled: true
 repo_nexus_docker_hosted:
   - name: docker-hosted
     blob_store: default
-    write_policy: ALLOW_ONCE
+    write_policy: ALLOW
     http_port: 8086
 
 repo_nexus_raw_proxies:
@@ -175,3 +175,16 @@ repo_nexus_gitlab_gpg_enabled: true
 repo_nexus_gitlab_gpg:
   name: "gitlab-gpg-key"
   url: "https://packages.gitlab.com/gpgkey/"
+
+
+# NPM repositories
+
+repo_nexus_npm_enabled: true
+
+repo_nexus_npm_proxies:
+  - name: "npm-proxy"
+    url: "https://registry.npmjs.org"
+    blob_store: "default"
+    strict_content_type_validation: false
+    content_max_age: 1440
+    metadata_max_age: 60

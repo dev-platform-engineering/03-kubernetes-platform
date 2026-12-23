@@ -629,6 +629,10 @@
 
 - import_tasks: repo-docker-hosted.yml
 
+- name: Configure NPM repositories
+  ansible.builtin.import_tasks: repo-npm-proxy.yml
+  when: repo_nexus_npm_enabled | bool
+
 - name: Configure Nexus anonymous access
   ansible.builtin.uri:
     url: "{{ repo_nexus_api_url }}/service/rest/v1/security/anonymous"
